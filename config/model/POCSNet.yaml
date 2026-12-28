@@ -1,0 +1,4 @@
+name:  POCSNet
+
+POCSNet_LayerNo: 40
+pocs_lambda: 0.01

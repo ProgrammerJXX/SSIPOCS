@@ -1,0 +1,12 @@
+loss_list: [L1Loss, SymLoss, FFLoss]
+loss_weight: [1, 0.1, 100]
+l1_type: v1
+return_raw: False
+alpha: 1
+# 外层仍使用等权多出口重建损失；只移除终止控制专用ArchLoss及sup/calibration配置。
+loss_list_arch: [L1Loss, SymLoss, FFLoss]
+loss_weight_arch: [1, 0.1, 100]
+gamma: 0.1
+weight_gamma: False
+test_loss_list: [L1Loss, SSIMLoss, MSELoss, PerceptLoss]
+test_loss_weight: [1, 1, 1, 1]

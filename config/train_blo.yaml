@@ -1,0 +1,7 @@
+defaults:
+  # 复用原训练入口的全部通用配置，不再使用上次独立实现的 supervision/virtual_lr 等配置。
+  - train
+  - override model: AdaptiveDP
+  - override dataset: MAVG
+  - override loss: AdaptiveDP
+  - _self_

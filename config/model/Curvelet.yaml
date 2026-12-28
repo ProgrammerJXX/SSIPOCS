@@ -1,0 +1,9 @@
+name: Curvelet
+method: fista # fista pocs
+decay: linear # linear exponential
+nbscales: 4
+nbangles_coarse: 16
+niter: 100
+eps: 1e-3
+thresh_max: 0.74
+thresh_min: 0.03

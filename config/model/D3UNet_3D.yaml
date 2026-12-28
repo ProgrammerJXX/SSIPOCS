@@ -1,0 +1,5 @@
+defaults:
+  - D3UNet
+  - _self_
+
+name: D3UNet_3D

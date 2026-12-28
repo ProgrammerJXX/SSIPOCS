@@ -1,0 +1,5 @@
+defaults:
+  - SPNet
+  - _self_
+
+name: SPNet_3D

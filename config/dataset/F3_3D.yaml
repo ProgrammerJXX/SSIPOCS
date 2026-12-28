@@ -1,0 +1,16 @@
+name: F3_3D
+data_use: -1.0
+global_masking: True
+sampler: continus
+missing_p: 0.3
+noise_level_img: [0]
+is_vertical: False
+# 网络 [C,T,I,X]；PKL 的 patch_size 和 coords 仍为 [I,T,X]。
+resolution_t: 64
+resolution_i: 32
+resolution_x: 32
+source_dir: 'H:/seismic data/Hint_seismic/data/F3_Netherlands'
+data_dir: 'Hint_seismic/dataset/f3_3d'
+train_data_dir: train/metadata_train_meta_32_64_32_32_32_32_f3_3d.pkl
+val_data_dir: val/metadata_val_meta_32_64_32_32_32_32_f3_3d.pkl
+test_data_dir: test/metadata_test_meta_32_64_32_24_48_24_f3_3d.pkl

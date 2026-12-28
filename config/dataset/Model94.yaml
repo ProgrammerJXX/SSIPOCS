@@ -1,0 +1,16 @@
+name: Model94 # ['SEGC3', 'MAVG', 'F3', 'BP2004']
+
+data_use: -1.0
+global_masking: False
+sampler: continus # choices=['random', 'continus', 'multiple', 'half', 'regular']
+missing_p: 0.3
+noise_level_img: [0]
+is_vertical: False
+resolution_h: 128
+resolution_w: 128
+regular_keep: null     # null = 沿用原来的自动候选搜索；10 = 保留10道/缺失10道，周期20
+regular_skip: null   # 可选；非 null 时直接指定 skip，不再按 p 推算
+data_dir: Hint_seismic/dataset/model94
+train_data_dir: train/metadata_train_meta_128_128_MODEL94.pkl
+val_data_dir: val/metadata_val_meta_128_128_MODEL94.pkl
+test_data_dir: test/metadata_test_meta_128_128_16_32_MODEL94.pkl

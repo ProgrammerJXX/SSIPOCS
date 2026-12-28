@@ -1,0 +1,5 @@
+loss_list: [Pocsnet_loss, discrepancy_loss, constraint_loss]
+loss_weight: [1,0,0]
+test_loss_list: [L1Loss, SSIMLoss, MSELoss, PerceptLoss]
+test_loss_weight: [1, 1, 1, 1]
+l1_type: v1

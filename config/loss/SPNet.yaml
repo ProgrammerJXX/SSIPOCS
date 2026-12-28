@@ -1,0 +1,5 @@
+loss_list: [SPNetLoss]
+loss_weight: [1]
+test_loss_list: [L1Loss, SSIMLoss, MSELoss, PerceptLoss]
+test_loss_weight: [1, 1, 1, 1]
+l1_type: v1

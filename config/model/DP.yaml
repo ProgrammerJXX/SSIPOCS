@@ -1,0 +1,19 @@
+name: DP
+n_iter: 8
+dim: 8
+num_blocks: 1
+ffc_ratio: 0.5
+enable_lfu: False
+num_ffc_blocks: 1
+num_restormer_blocks: 1
+num_heads: 8
+ffn_expansion_factor: 2.66
+bias: False
+LayerNorm_type: BiasFree
+dual_pixel_task: False
+init_lambda: 0.1
+pocs_alpha: 0.5
+dual_mode: spa-ffc
+fusion_mode: afm
+use_shared_weights: False # --use_shared_weights 命令行参数表示启用，所以这里是 true
+

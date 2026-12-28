@@ -1,0 +1,19 @@
+defaults:
+  - model: AdaptiveDP  # model architecture arguments (see config/model/model_name)
+  - dataset: MAVG                  # characteristics of the dataset and pre-processing arguments (see config/dataset/dataset_name)
+  - hyp: base_hyp     # hyperparameters for training models
+  - loss: AdaptiveDP
+  - _self_
+
+hydra:
+  sweep: #sweep run 多跑实验 (multirun) 功能
+    dir: ./outputs/training-${model.name}-${dataset.name}
+    #subdir: lam_${model.lam}
+  job_logging:
+    handlers:
+      file:
+        filename: train.log
+root_path: ''
+pt_path: ''
+save: 'DAP/results/train_${model.name}_${dataset.name}_${dataset.sampler}_${dataset.missing_p}'
+save_test_plot: False

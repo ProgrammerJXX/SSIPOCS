@@ -1,0 +1,7 @@
+loss_list: [L1Loss, SymLoss, FFLoss] # 确保名称与你的 loss_dict 键匹配
+loss_weight: [1.0, 0.1, 100.0] # 对应 loss_list 中的顺序
+l1_type: v1
+test_loss_list: [L1Loss, SSIMLoss, MSELoss, PerceptLoss]
+test_loss_weight: [1, 1, 1, 1]
+loss_list_arch: [L1Loss, SymLoss, FFLoss, ArchLoss]
+loss_weight_arch: [1, 0.1, 100, 0.01]

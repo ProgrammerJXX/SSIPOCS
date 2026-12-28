@@ -1,0 +1,5 @@
+loss_list: [D3UNetLoss]
+loss_weight: [1.0] # 对应 loss_list 中的顺序
+test_loss_list: [L1Loss, SSIMLoss, MSELoss, PerceptLoss]
+test_loss_weight: [1, 1, 1, 1]
+l1_type: v1

@@ -1,0 +1,21 @@
+defaults:
+  - train
+  - override model: AdaptiveDP_3D
+  - override dataset: F3_3D
+  - override loss: AdaptiveDP_3D
+  - _self_
+
+hyp:
+  batch_train: 1
+  batch_val: 1
+  batch_test: 1
+  num_workers: 0  # 完整 PKL 较大，Windows spawn 会复制 Dataset。
+  online_vis: swanlab
+  reconstruct_strategy: weighted
+
+hydra:
+  job:
+    chdir: False
+
+save: 'DAP/results/train_${model.name}_${dataset.name}_${dataset.sampler}_${dataset.missing_p}'
+save_test_plot: True

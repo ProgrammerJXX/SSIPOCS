@@ -1,0 +1,8 @@
+name: DRUNet
+depth: 4
+cnum: 64
+norm: bn
+pool: max
+activation: relu
+use_deform_conv: true
+deform_conv_type: v2

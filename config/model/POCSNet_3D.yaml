@@ -1,0 +1,7 @@
+defaults:
+  - POCSNet
+  - _self_
+
+name: POCSNet3D
+POCSNet_LayerNo: 40
+pocs_lambda: 0.01

@@ -1,0 +1,14 @@
+name: BP2004 # ['SEGC3', 'MAVG', 'F3', 'BP2004']
+
+data_use: -1.0
+global_masking: False
+sampler: continus # choices=['random', 'continus', 'multiple', 'half', 'regular']
+missing_p: 0.3
+noise_level_img: [0]
+is_vertical: False
+resolution_h: 256
+resolution_w: 256
+data_dir: Hint_seismic/dataset/bp2004
+train_data_dir: train/metadata_train_meta256_256_256_256_BP2004.pkl
+val_data_dir: val/metadata_val_meta256_256_256_256_BP2004.pkl
+test_data_dir: test/metadata_test_meta256_256_128_128_BP2004.pkl

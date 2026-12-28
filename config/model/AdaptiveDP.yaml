@@ -1,0 +1,40 @@
+name: AdaptiveDP
+# 仅删除停止控制，POCS骨干与四组训练目标不变。
+# false：固定T单出口；true：监督target_iter+1..max_iter的K个出口。
+multi_exit_supervision: False
+supervision_floor: 0.1  # 保持原公式：floor/K+(1-floor)*softmax；设1时每项1/K。
+# 第4组保留原Meta-GF算法，只将参数、内层、外层、调度归入现有四个类。
+meta_gf: false
+meta_gf_auxiliary: 0.4  # 独立任务损失=L_k+此系数*其余出口损失之和。
+meta_gf_ema: 0.9       # 每轮全部元batch结束后做一次EMA，旧logits占比。
+meta_gf_meta_source: train  # train/val只改变融合数据来源，不省去K次独立训练遍历。
+# 融合logits由get_arch_parameters返回，ArchProblem使用hyp.arch_lr优化。
+# 第4组每轮仍需K次训练遍历；max_meta_step限制元batch数，null/0遍历全部。
+# 第3组max_meta_step保持限制参与BLO的内层batch数，再向下对齐unroll_steps。
+n_iter: null  # 兼容固定单出口的显式深度；多出口时必须null。
+fix_iter: null  # 仅测试时指定已有出口；不再由alpha或控制器预测。
+max_iter: 10
+unroll_steps: 1
+roll_back: True
+max_meta_step: 1000
+report_freq: 100
+train_iters: null
+valid_step: null
+dim: 16
+num_blocks: 1
+ffc_ratio: 0.5
+enable_lfu: False
+num_ffc_blocks: 1
+num_restormer_blocks: 1
+num_heads: 4
+ffn_expansion_factor: 2.66
+bias: False
+LayerNorm_type: BiasFree
+dual_pixel_task: False
+init_lambda: 0.1
+pocs_alpha: 0.5  # POCS自身的松弛系数，属于模型W，和已删除的停止alpha无关。
+dual_mode: spa-ffc
+fusion_mode: afm  # 'afm' | 'afm_ori' | 'concat'
+use_intra_attention: False
+use_shared_weights: False
+target_iter: null  # 默认max_iter//2；出口从target_iter+1开始，不是最优深度标签。

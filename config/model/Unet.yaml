@@ -1,0 +1,6 @@
+name: Unet
+depth: 5
+cnum: 64
+norm: bn
+pool: max
+activation: relu

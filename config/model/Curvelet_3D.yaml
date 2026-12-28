@@ -1,0 +1,5 @@
+defaults:
+  - Curvelet
+  - _self_
+
+name: Curvelet_3D

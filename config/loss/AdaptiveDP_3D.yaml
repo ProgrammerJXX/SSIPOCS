@@ -1,0 +1,8 @@
+defaults:
+  - AdaptiveDP
+  - _self_
+
+# 三维入口使用 loss_dict_3D；名称、训练权重沿用二维。
+# 原 PerceptLoss 没有注册，此处明确列出实际计算的测试损失。
+test_loss_list: [L1Loss, SSIMLoss, MSELoss]
+test_loss_weight: [1, 1, 1]
